@@ -77,10 +77,21 @@ cordis.patch.yml  引擎侧注册
 | 场景 | 怎么跑 | 状态条/面板 | 峰时拦截 |
 |---|---|---|---|
 | 任意电脑的终端（Node 18+，不用装 DSH） | `node bin/peak-clock.mjs`，加 `--watch` 常驻、加 `--json` 给脚本用 | 无 | 无（只提醒） |
-| 桌面 / 服务器上的 DSH Harness | `dsh plugin --profile web add ./dsh-go-peak-clock` | 无（状态条是手机原生界面） | ✅ 一样拦 |
+| 桌面 / 服务器上的 DSH Harness | `dsh plugin --profile web add ./dsh-go-peak-clock` | ✅ 输入框左侧「峰时 原价 / 闲时 5折」胶囊（悬停看切换时间） | ✅ 一样拦 |
 | 手机 dsh-go App | 同上 | ✅ 输入框上方状态条 + 峰谷价面板 | ✅ |
 
-拦截做在引擎的 `llm/stream` 瀑布上，跟界面无关，所以 Mac / Linux / Windows 的 Harness 上照样生效；只是「状态条」和「面板」由 dsh-go 桥接渲染，桌面端要在 Web GUI 里看到数字，得另写一个 Cordis 客户端界面插件。
+拦截做在引擎的 `llm/stream` 瀑布上，跟界面无关，所以 Mac / Linux / Windows 的 Harness 上照样生效。
+
+界面有两套，各自渲染各自的：
+
+| 界面 | 挂在哪 | 长什么样 |
+|---|---|---|
+| 手机 dsh-go | `composer.strip` + 面板 | 输入框上方状态条 + 峰谷价面板 |
+| Web GUI（桌面 / 浏览器） | `lib/client.js` → 插槽 `conversation.input.left` | 输入框工具行左侧的圆角胶囊，峰时橙色「峰时 原价」，闲时灰色「闲时 5折」，悬停显示几点切换 |
+
+浏览器端跑的是 `lib/client.js`，由客户端模块加载器按 `window.__ModuleLoader__.load({ id, factory })` 注册（`package.json` 的 `dsh.client` 声明）。它读不到服务端文件，所以判定逻辑内联了一份；`test/client-parity.test.mjs` 会把两边在 30 天逐小时上对一遍，防止改一边忘一边。
+
+装完或改了 `lib/client.js` 之后刷新一次网页；如果胶囊没出现，去 dsh-go 的「引擎」页重启引擎让宿主重新扫一遍客户端模块。
 
 命令行示例：
 
