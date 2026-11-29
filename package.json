@@ -1,0 +1,68 @@
+{
+  "name": "local-peak-clock",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DeepSeek 峰谷时钟：显示当前峰时/闲时，峰时直接拦下模型调用省钱",
+  "main": "lib/index.js",
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "峰谷时钟",
+      "en": "Peak Clock"
+    },
+    "icon": "clock",
+    "contributes": {
+      "composer.strip": [
+        {
+          "id": "peak-strip",
+          "icon": "clock",
+          "panel": "peak-panel"
+        }
+      ],
+      "composer.actions": [
+        {
+          "id": "peak-bypass",
+          "label": {
+            "zh": "放行30分",
+            "en": "Bypass 30m"
+          },
+          "icon": "play"
+        }
+      ],
+      "panels": [
+        {
+          "id": "peak-panel",
+          "title": {
+            "zh": "峰谷价",
+            "en": "Peak price"
+          },
+          "icon": "chart",
+          "placement": [
+            "chat.panel",
+            "features",
+            "session.tab"
+          ]
+        }
+      ]
+    }
+  }
+}
