@@ -40,8 +40,8 @@
 ## 安装
 
 ```sh
-git clone https://github.com/<you>/dsh-go-peak-clock.git
-dsh plugin --profile web add ./dsh-go-peak-clock
+git clone https://github.com/Mark-x-wang/-.git dsh-go-peak-clock
+dash plugin --profile web add ./dsh-go-peak-clock
 ```
 
 装完在 App 里就能看到状态条。改了 `lib/` 里的代码要在 App 的「引擎」页重启一次引擎；只改 `package.json` 会自动重读。
