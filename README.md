@@ -70,6 +70,26 @@ test/clock.test.mjs
 cordis.patch.yml  引擎侧注册
 ```
 
+## 在电脑上用
+
+同一份代码，三种跑法：
+
+| 场景 | 怎么跑 | 状态条/面板 | 峰时拦截 |
+|---|---|---|---|
+| 任意电脑的终端（Node 18+，不用装 DSH） | `node bin/peak-clock.mjs`，加 `--watch` 常驻、加 `--json` 给脚本用 | 无 | 无（只提醒） |
+| 桌面 / 服务器上的 DSH Harness | `dsh plugin --profile web add ./dsh-go-peak-clock` | 无（状态条是手机原生界面） | ✅ 一样拦 |
+| 手机 dsh-go App | 同上 | ✅ 输入框上方状态条 + 峰谷价面板 | ✅ |
+
+拦截做在引擎的 `llm/stream` 瀑布上，跟界面无关，所以 Mac / Linux / Windows 的 Harness 上照样生效；只是「状态条」和「面板」由 dsh-go 桥接渲染，桌面端要在 Web GUI 里看到数字，得另写一个 Cordis 客户端界面插件。
+
+命令行示例：
+
+```sh
+node bin/peak-clock.mjs                      # 看一次
+node bin/peak-clock.mjs --watch              # 常驻，30 秒刷新
+node bin/peak-clock.mjs --at 2026-12-01T10:00+08:00   # 查某个时刻
+```
+
 ## 已知边界
 
 - 拦截发生在引擎的 `llm/stream` 瀑布上，替代品是模型原本要回的那条消息；被拦的回合不写 token 计费。
